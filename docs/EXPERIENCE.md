@@ -1,6 +1,6 @@
 # SENSE Experience Registry — contract (proposed)
 
-This document defines a **portable evidence record** for future implementations. It does not create persistence, automatic learning, or cross-project retrieval.
+This document defines a **portable evidence record** for future richer memory implementation. SENSE now has actual project-local SQLite persistence and retrieval for completed preflight evidence; see [workflow guide](AUTONOMOUS-WORKFLOW.md). The proposed broader schema below is not yet implemented.
 
 ## Experience record
 

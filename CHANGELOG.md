@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased — Agent Team, Project Audit & Creative Delivery
+## Unreleased — MCP, Resumable Workflows, Agent Team & Creative Delivery
+- Add native read-only stdio MCP server, verified using the official Python SDK client.
+- Add SQLite workflow checkpoints, explicit recovery, bounded proposal/review stages, native verification, explicit trusted command and creative recipes.
+- Record actual pass/fail preflight reports with hashes, searchable historical memory and opt-in model sharing.
 - Add four executable specialist profiles with explicit selection, bundled prompts, skill loading, optional Graphify context and bounded model proposal/review stages.
 - Add trusted Sculta/GLB to Blender creative delivery pipeline, optional turntable, no-overwrite output, strict gates and artifact hashes. Live Sculta 0.5.0 and Blender 4.3.2 fixture verified.
 - Add manifest-driven website, glTF/GLB and opt-in Blender preflight, including byte and triangle budgets and binary animation timestamp verification.

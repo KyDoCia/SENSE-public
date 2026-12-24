@@ -127,8 +127,16 @@ def main(argv=None):
     if argv and argv[0] == "creative":
         from .creative import main as creative_main
         return creative_main(argv[1:])
+    if argv and argv[0] == "workflow":
+        from .workflow import main as workflow_main
+        return workflow_main(argv[1:])
+    if argv and argv[0] == "mcp":
+        from .mcp_server import main as mcp_main
+        return mcp_main(argv[1:])
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("workflow", help="run, resume and recall local delivery workflows")
+    sub.add_parser("mcp", help="serve local read-only MCP tools over stdio")
     sub.add_parser("agent", help="list, route and run specialist prompts")
     sub.add_parser("creative", help="build and verify a trusted 3D asset pipeline")
     sub.add_parser("doctor", help="inspect local tools without probing the network")
