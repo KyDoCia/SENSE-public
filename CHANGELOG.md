@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased — Project Audit
+## Unreleased — Project Audit & Creative Delivery
+- Add manifest-driven website, glTF/GLB and opt-in Blender preflight, including byte and triangle budgets and binary animation timestamp verification.
+- Add reproducible native and real Blender integration fixtures, with deliberate failure cases and explicit limitations.
 - Add bounded offline project inventory, lexical task-path suggestions, redacted credential-pattern findings and explicit verification command status.
 - Add strict gating and coverage limitations. No automatic execution, cloud calls, or model claims.
 

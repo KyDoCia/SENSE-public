@@ -8,6 +8,8 @@ Use GitHub private vulnerability reporting if enabled. Otherwise request a priva
 
 ## Trust model
 
+Creative preflight native checks read only local files and do not fetch external URLs. Reports may expose project-relative filenames. Explicit --allow-blender starts Blender on trusted scenes only, with autoexec disabled; it is not a sandbox, and Blender or linked resources may have effects beyond native checks. Never load an untrusted scene.
+
 The audit command excludes common sensitive paths, skips symlinks and unsupported files, and reports redacted recognizable credential matches only. A clean report is not proof of security. Project filenames, relative paths, and line positions may still be confidential. Explicit `--verify` commands can execute arbitrary trusted local code, have access to the process environment and are not sandboxed; they may produce effects or contact external services. Output is suppressed rather than stored, but an invoked command may write its own logs. Review reports before sharing.
 
 
