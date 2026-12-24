@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "interface",
+  "title": "Interface engineer",
+  "description": "Design and validate websites, desktop, mobile and game interfaces.",
+  "skills": [
+    "interface-engineering",
+    "scope-optimizer",
+    "implementation-assurance"
+  ],
+  "integrations": [
+    "ponytail",
+    "agent-skills",
+    "ecc",
+    "ollama",
+    "omniroute",
+    "freellmapi"
+  ],
+  "keywords": [
+    "website",
+    "web",
+    "site",
+    "frontend",
+    "ui",
+    "ux",
+    "interface",
+    "landing",
+    "dashboard",
+    "layout",
+    "portfólio",
+    "portfolio",
+    "css",
+    "html"
+  ]
+}

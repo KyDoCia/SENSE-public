@@ -36,7 +36,7 @@ Prepare a reviewed original `.sculta` file and an existing output directory in t
 python -m sense_core.ecosystem sculta-export examples/sculta/box.sculta model.glb
 ```
 
-The adapter runs the native CLI with strict evaluation and checks the GLB container header/length before copying it to a new file. It does not validate mesh quality or automatically import assets into Studio. An external executable is trusted code, not sandboxed. No automatic Blender or Roblox import.
+The adapter runs the native CLI with strict evaluation and checks the GLB container header/length before copying it to a new file. It does not validate mesh quality or automatically import assets into Studio. An external executable is trusted code, not sandboxed. The separate opt-in creative pipeline now performs actual Blender import/export and strict preflight; no automatic Roblox import. See [agent team](AGENT-TEAM.md).
 
 ### Graphify
 
@@ -65,6 +65,6 @@ Optional `--fallback provider:model` can be repeated (maximum 3 targets total). 
 
 ## Current limits
 
-- Local adapter and unit verification only. Live installations, model pulls, real gateway authentication, actual Sculta export and actual Graphify queries must be smoke-tested on the user's workstation after installing audited versions.
+- Local adapter and unit verification only. Live installations, model pulls, real gateway authentication, actual Graphify queries must be smoke-tested on the user's workstation; native Sculta 0.5.0 and Blender 4.3.2 were tested together on Linux after installing audited versions.
 - No automatically installed Ponytail/ECC harness; native scoped skills are available. No autonomous agent hooks, persistent model routing metrics or hard process sandbox.
 - The free-tier quotas vary over time; neither these gateways nor local models guarantee unlimited inference at frontier-model quality. Offline mode is subject to hardware capacity.

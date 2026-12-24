@@ -35,6 +35,8 @@ jobs:
           /tmp/sense-install/bin/python -m pip install --no-deps dist/*.whl
           cd /tmp
           /tmp/sense-install/bin/sense doctor
+          /tmp/sense-install/bin/sense agent list
+          /tmp/sense-install/bin/sense agent plan "Build a Blender scene" --review
           /tmp/sense-install/bin/sense demo
           /tmp/sense-install/bin/sense benchmark
           /tmp/sense-install/bin/python -c "from sense_core.cli import benchmark; r=benchmark(); assert r['hits']==r['total_cases']"

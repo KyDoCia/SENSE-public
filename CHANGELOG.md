@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased — Project Audit & Creative Delivery
+## Unreleased — Agent Team, Project Audit & Creative Delivery
+- Add four executable specialist profiles with explicit selection, bundled prompts, skill loading, optional Graphify context and bounded model proposal/review stages.
+- Add trusted Sculta/GLB to Blender creative delivery pipeline, optional turntable, no-overwrite output, strict gates and artifact hashes. Live Sculta 0.5.0 and Blender 4.3.2 fixture verified.
 - Add manifest-driven website, glTF/GLB and opt-in Blender preflight, including byte and triangle budgets and binary animation timestamp verification.
 - Add reproducible native and real Blender integration fixtures, with deliberate failure cases and explicit limitations.
 - Add bounded offline project inventory, lexical task-path suggestions, redacted credential-pattern findings and explicit verification command status.

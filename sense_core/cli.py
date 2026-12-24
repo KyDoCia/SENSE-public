@@ -120,8 +120,17 @@ def benchmark():
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "agent":
+        from .team import main as agent_main
+        return agent_main(argv[1:])
+    if argv and argv[0] == "creative":
+        from .creative import main as creative_main
+        return creative_main(argv[1:])
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("agent", help="list, route and run specialist prompts")
+    sub.add_parser("creative", help="build and verify a trusted 3D asset pipeline")
     sub.add_parser("doctor", help="inspect local tools without probing the network")
     sub.add_parser("skills", help="list bundled skills")
     sub.add_parser("demo", help="run deterministic permission-aware dispatch")

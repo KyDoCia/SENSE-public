@@ -48,6 +48,15 @@ class EcosystemTests(unittest.TestCase):
         self.assertEqual(payload['messages'], [{'role': 'user', 'content': 'hello'}])
         self.assertEqual(auth, 'Bearer test-key')
 
+    def test_specialist_and_reviewer_over_real_loopback(self):
+        from sense_core.team import run
+        result = run("Build a website", [eco.ModelTarget("ollama", "local")], review=True)
+        self.assertEqual([stage["role"] for stage in result["stages"]], ["interface", "review"])
+        self.assertEqual(len(self.server.requests), 2)
+        self.assertIn("SENSE Interface", self.server.requests[0][1]["messages"][0]["content"])
+        self.assertIn("untrusted_previous_proposal", self.server.requests[1][1]["messages"][0]["content"])
+        self.assertFalse(result["verified"])
+
     def test_gateway_gate_checked_before_first_local_call(self):
         with self.assertRaises(PermissionError):
             eco.chat([eco.ModelTarget('ollama', 'local'), eco.ModelTarget('omniroute', 'free')], 'test')

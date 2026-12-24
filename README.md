@@ -29,6 +29,25 @@ sense install-skills --target claude --root .
 
 The skill installation commands are previews by default. Add `--apply` to copy the skills into the chosen project, never into global agent settings. Existing skill directories are not overwritten. Review them before starting a new agent session. See [agent integration](docs/QUICKSTART.md) and [security limitations](SECURITY.md).
 
+## Specialist agent team + creative pipeline
+
+Four bundled specialist profiles (engineering, interface, creative and review), with
+versioned prompts and selective skill loading. Route a task offline, or explicitly
+run a proposal and optional review through a configured model target.
+
+    sense agent list
+    sense agent plan "Build a Blender scene" --review
+    sense agent run "Review a backend design" --target ollama:YOUR_MODEL --review
+
+The tool does not execute model responses. For actual 3D production, install the
+official Sculta and Blender executables separately and run:
+
+    sense creative build examples/sculta/box.sculta delivery --spin --allow-blender
+
+This creates a new editable Blender scene, an animated GLB and a hash-backed
+preflight report; failed gates do not publish a delivery. See the
+[agent team guide](docs/AGENT-TEAM.md) and trust boundaries.
+
 ## Creative delivery preflight
 
 One machine-readable release gate for static websites, glTF/GLB models and trusted Blender scenes. Validate file dependencies, asset budgets, mesh structure and stored animation evidence locally, without an AI subscription. A failed or skipped check produces a nonzero exit status.
