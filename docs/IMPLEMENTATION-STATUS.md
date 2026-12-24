@@ -38,4 +38,4 @@ python scripts/sense.py test
 
 ## Optional ecosystem integration slice
 
-`python -m sense_core.ecosystem` implements local explicit Sculta/Graphify CLI calls, native skill metadata discovery and loopback OpenAI-compatible model requests with bounded explicit fallbacks. Additional SENSE-native scope and review skills are informed by Ponytail and ECC. See [EXTERNAL-TOOLING.md](EXTERNAL-TOOLING.md). Upstream software is not installed; actual third-party smoke tests and cost/privacy policy review are outstanding.
+`python -m sense_core.ecosystem` implements local explicit Sculta/Graphify CLI calls, native skill metadata discovery and loopback OpenAI-compatible model requests with bounded explicit fallbacks. Additional SENSE-native scope and review skills are informed by Ponytail and ECC. See [EXTERNAL-TOOLING.md](EXTERNAL-TOOLING.md). Live native Sculta 0.5.0 and Blender 4.3.2 were verified on Linux in the creative chain. Ollama/gateways have loopback protocol tests, not real inference tests. Graphify has an adapter test, not a live graph query. See [agent team](AGENT-TEAM.md).

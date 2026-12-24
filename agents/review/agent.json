@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "review",
+  "title": "Independent reviewer",
+  "description": "Check proposed work, security, regression risks and evidence.",
+  "skills": [
+    "engineering-review",
+    "implementation-assurance",
+    "context-intelligence"
+  ],
+  "integrations": [
+    "ecc",
+    "agent-skills",
+    "graphify",
+    "ollama",
+    "omniroute",
+    "freellmapi"
+  ],
+  "keywords": [
+    "review",
+    "audit",
+    "auditoria",
+    "revisão",
+    "revisao",
+    "test",
+    "teste",
+    "security",
+    "segurança",
+    "seguranca",
+    "verificar",
+    "validação",
+    "validacao"
+  ]
+}

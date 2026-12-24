@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "creative",
+  "title": "3D and animation engineer",
+  "description": "Produce and validate geometry, Blender scenes, GLB and animation deliverables.",
+  "skills": [
+    "external-tooling",
+    "scope-optimizer",
+    "implementation-assurance"
+  ],
+  "integrations": [
+    "sculta",
+    "ponytail",
+    "agent-skills",
+    "ecc",
+    "ollama",
+    "omniroute",
+    "freellmapi"
+  ],
+  "keywords": [
+    "blender",
+    "sculta",
+    "3d",
+    "modelagem",
+    "mesh",
+    "glb",
+    "gltf",
+    "animação",
+    "animacao",
+    "animation",
+    "rig",
+    "rigging",
+    "render",
+    "polígonos",
+    "polygons",
+    "modelar"
+  ]
+}

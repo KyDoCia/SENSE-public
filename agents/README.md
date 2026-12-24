@@ -1,18 +1,17 @@
-# Agent roles (proposed)
+# SENSE specialist team
 
-These are **role definitions**, not running agents. Each role can be implemented with a model, local tool or external worker after the runtime exists.
+Four runnable prompt profiles and one deterministic router. Each directory contains
+a versioned agent.json (skills, purpose, integration and routing metadata) and
+PROMPT.md (original SENSE instructions). These are not copies of upstream agents.
 
-| Role | Responsibility | Default boundary |
-| --- | --- | --- |
-| Orchestrator | Plan, assign, monitor and authorize | No implicit write/deploy rights |
-| Architect | Design contracts and scope | Read/plan |
-| Developer | Implement bounded changes | Scoped workspace writes only |
-| Interface Engineer | Design, implement, and validate usable and polished cross-platform interfaces via the optional Interface Engineering skill | Scoped UI assets and code; no implicit game/server authority |
-| Reviewer | Independent review | Read-only |
-| Tester | Run permitted checks and collect evidence | Test execution, scoped artifacts |
-| Researcher | Investigate sources and unknowns | Read/research |
-| Optimizer | Measure context, cost and retries | Read/measure |
+| Agent | Purpose | Main integrations |
+|---|---|---|
+| engineering | Software design/implementation proposals | Ponytail-style scope, Graphify query, Agent Skills, ECC-style review |
+| interface | Website, game and app UI proposals | Interface engineering, scope, static preflight |
+| creative | 3D geometry, Blender scenes and animation | Sculta, Blender, creative preflight |
+| review | Independent review proposal | ECC-inspired assurance, optional Graphify |
 
-Agent identities, allowed tools, delegated budgets and approval gates will be represented by versioned manifests in the runtime milestone. Additional agents are allowed; no fixed maximum is assumed.
-
-See [architecture](../docs/ARCHITECTURE.md) and [experience contract](../docs/EXPERIENCE.md).
+All four can use explicitly chosen Ollama, OmniRoute or FreeLLMAPI targets through
+the existing SENSE adapter. A review stage is optional and produces text, not a
+verified pass. No model receives workspace files automatically. See
+[team guide](../docs/AGENT-TEAM.md).

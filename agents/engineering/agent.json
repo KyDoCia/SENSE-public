@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "engineering",
+  "title": "Software engineer",
+  "description": "Implement maintainable software, backend, systems and code changes.",
+  "skills": [
+    "context-intelligence",
+    "scope-optimizer",
+    "implementation-assurance",
+    "external-tooling"
+  ],
+  "integrations": [
+    "ponytail",
+    "graphify",
+    "agent-skills",
+    "ecc",
+    "ollama",
+    "omniroute",
+    "freellmapi"
+  ],
+  "keywords": [
+    "backend",
+    "api",
+    "server",
+    "database",
+    "datastore",
+    "bug",
+    "code",
+    "código",
+    "codigo",
+    "sistema",
+    "software",
+    "performance"
+  ]
+}
