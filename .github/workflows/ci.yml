@@ -1,0 +1,42 @@
+name: Toolkit checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install build and visual test requirements
+        run: python -m pip install build "Pillow>=10,<13"
+      - name: Run tests and validate skill metadata
+        run: |
+          python -m unittest discover -s tests -v
+          python scripts/validate_skills.py
+          python -c "from scripts.benchmark_repository import run; r=run(); assert r['hits'] == r['total_cases']"
+      - name: Build wheel and smoke-test installed package
+        run: |
+          python -m build --wheel
+          python -m venv /tmp/sense-install
+          /tmp/sense-install/bin/python -m pip install --no-deps dist/*.whl
+          cd /tmp
+          /tmp/sense-install/bin/sense doctor
+          /tmp/sense-install/bin/sense demo
+          /tmp/sense-install/bin/sense benchmark
+          /tmp/sense-install/bin/python -c "from sense_core.cli import benchmark; r=benchmark(); assert r['hits']==r['total_cases']"
+      - name: Generate and parse example GUI
+        run: |
+          python -m sense_interface build examples/interface/studs-simulator.json --out dist/studs-ui
+          python -c "import xml.etree.ElementTree as E; assert E.parse('dist/studs-ui/SENSE_UI.rbxmx').getroot().tag == 'roblox'"

@@ -1,0 +1,18 @@
+# Security policy
+
+SENSE is an early-stage developer tool, not an isolation boundary. Only the current reviewed source version receives best-effort fixes.
+
+## Report privately
+
+Use GitHub private vulnerability reporting if enabled. Otherwise request a private contact channel from the maintainer without posting sensitive details. Include affected commit, minimal safe reproduction, impact and suggested mitigation. Remove keys and private source from reports. Never test against other users' systems without authorization.
+
+## Trust model
+
+- Local diagnostic, context and benchmark commands do not invoke external models. Skill installation previews by default, requires explicit application, and refuses existing skill directories.
+- File selection blocks traversal, symlinks and several common credential paths, but cannot identify every secret, hard link or concurrent filesystem change. Review content yourself.
+- Python handler permissions and Workspace checks are cooperative, not an OS sandbox. Trusted handlers and subprocess executables may access their environment, files and network.
+- External adapters are explicitly invoked. A loopback gateway can still send upstream or incur charges. Review its own access, settings and pricing.
+- Never execute provider responses as code, use real credentials in tests, or put confidential data into JSONL journals.
+- Agent outputs and evidence strings are unverified until independently checked.
+
+The initial release checklist includes dependency and license review, secret scanning of the proposed snapshot and a separate review of history. No guarantee of complete security or production readiness is made.

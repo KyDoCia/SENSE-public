@@ -1,0 +1,39 @@
+{
+  "name": "Studs Simulator - HUD proof of concept",
+  "theme": {
+    "surface": "#16233E",
+    "text": "#FFFFFF",
+    "accent": "#35B6F5"
+  },
+  "safe_margin": 16,
+  "gap": 10,
+  "compact_breakpoint": 700,
+  "protected_areas": [
+    {"x": 0.36, "y": 0.25, "width": 0.28, "height": 0.46}
+  ],
+  "components": [
+    {"id": "studs", "label": "STUDS  12.5K", "kind": "stat", "region": "top-left", "width": 178, "height": 62, "compact_width": 156, "compact_height": 54, "priority": 10},
+    {"id": "gems", "label": "GEMS  840", "kind": "stat", "region": "top-left", "width": 154, "height": 62, "compact_width": 138, "compact_height": 54, "priority": 9},
+    {"id": "rebirths", "label": "REBIRTHS  6", "kind": "stat", "region": "top-left", "width": 156, "height": 62, "optional": true, "hide_on_compact": true},
+    {"id": "logo", "label": "STUDS SIMULATOR", "kind": "label", "region": "top-center", "width": 330, "height": 68, "optional": true, "hide_on_compact": true},
+    {"id": "progress", "label": "320 / 500 Studs", "kind": "progress", "value": 0.64, "region": "top-center", "width": 310, "height": 32, "optional": true, "hide_on_compact": true},
+    {"id": "shop", "label": "Shop", "kind": "button", "region": "top-right", "width": 88, "height": 58, "compact_width": 84, "compact_height": 54, "priority": 8, "action": {"type": "toggle", "target": "shop-panel"}},
+    {"id": "pets", "label": "Pets", "kind": "button", "region": "top-right", "width": 88, "height": 58, "compact_width": 84, "compact_height": 54, "priority": 8, "action": {"type": "toggle", "target": "pets-panel"}},
+    {"id": "rebirth-button", "label": "Rebirth", "kind": "button", "region": "top-right", "width": 92, "height": 58, "optional": true, "hide_on_compact": true},
+    {"id": "codes", "label": "Codes", "kind": "button", "region": "top-right", "width": 88, "height": 58, "optional": true, "hide_on_compact": true},
+    {"id": "index", "label": "Index", "kind": "button", "region": "top-right", "width": 88, "height": 58, "optional": true, "hide_on_compact": true},
+    {"id": "settings", "label": "Settings", "kind": "button", "region": "top-right", "width": 92, "height": 58, "optional": true, "hide_on_compact": true},
+    {"id": "quest", "label": "QUEST  Walk 500 studs (320/500)", "kind": "panel", "region": "middle-left", "width": 258, "height": 130, "optional": true, "hide_on_compact": true},
+    {"id": "boosts", "label": "BOOSTS  x2 Studs - 15m", "kind": "panel", "region": "middle-right", "width": 236, "height": 132, "optional": true, "hide_on_compact": true},
+    {"id": "stats", "label": "Speed 16   Storage 2.5K   x1.5", "kind": "stat", "region": "bottom-left", "width": 250, "height": 76, "optional": true, "hide_on_compact": true},
+    {"id": "sell", "label": "Sell", "kind": "button", "region": "bottom-center", "width": 106, "height": 62, "optional": true, "hide_on_compact": true},
+    {"id": "auto", "label": "Auto", "kind": "button", "region": "bottom-center", "width": 106, "height": 62, "optional": true, "hide_on_compact": true},
+    {"id": "walk", "label": "WALK", "kind": "button", "region": "bottom-center", "width": 224, "height": 70, "compact_width": 190, "compact_height": 68, "priority": 10},
+    {"id": "upgrade", "label": "Upgrade", "kind": "button", "region": "bottom-center", "width": 114, "height": 62, "optional": true, "hide_on_compact": true},
+    {"id": "teleport", "label": "Teleport", "kind": "button", "region": "bottom-center", "width": 114, "height": 62, "optional": true, "hide_on_compact": true},
+    {"id": "rewards", "label": "Rewards", "kind": "button", "region": "bottom-right", "width": 95, "height": 60, "optional": true, "hide_on_compact": true},
+    {"id": "friends", "label": "Friends", "kind": "button", "region": "bottom-right", "width": 95, "height": 60, "optional": true, "hide_on_compact": true},
+    {"id": "shop-panel", "label": "SHOP  -  UI demonstration only", "kind": "panel", "region": "center", "layer": "overlay", "width": 420, "height": 260, "compact_width": 310, "compact_height": 240, "priority": 7, "initially_visible": false},
+    {"id": "pets-panel", "label": "PETS  -  UI demonstration only", "kind": "panel", "region": "center", "layer": "overlay", "width": 420, "height": 260, "compact_width": 310, "compact_height": 240, "priority": 7, "initially_visible": false}
+  ]
+}

@@ -1,0 +1,20 @@
+# Roadmap
+
+Priorities are proposed, not delivery promises.
+
+## 0.1 — Local-first candidate
+
+- Installable core, deterministic context budget, permission-aware dispatch, six portable skills.
+- Reproducible retrieval checks and contribution/security guidance.
+- Release gate: review rights and attribution, secrets, and source-only distribution.
+
+## 0.2 — Repeated real-world usage
+
+- Run documented Codex and Claude Code smoke tests on an authorized public sample.
+- Evaluate context quality on larger mixed queries, including misses and adversarial inputs.
+- Measure actual provider-reported tokens, wall time and task success with a matched baseline, recording model/version and test conditions.
+- Test local model integration and Windows installation with free, explicitly approved tools.
+
+## Community adoption
+
+Start with developer feedback on real tasks, concrete issues and small reviewable contributions. Maintain a release changelog and public examples. Track genuine independent adopters and merged external contributions only after publication. Never fabricate metrics or incentivize empty PRs. No target depends on an AI-provider sponsorship.

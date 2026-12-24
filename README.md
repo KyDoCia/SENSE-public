@@ -1,1 +1,104 @@
-# SENSE-public
+# SENSE — Engineering Toolkit
+
+Version 0.1.0 · MIT · Early-stage, local-first tooling
+
+**SENSE is a universal, project-independent hybrid multi-agent system for coordinating specialized agents, modular capabilities, and reusable experience.** It is not a Roblox framework, horror framework, or a single-project assistant. Any domain can contribute optional capabilities and evidence about what worked, what failed, and under which conditions. The platform must not assume a particular language, tool, model provider, or project.
+
+## Quick start (Python 3.10+)
+
+From a reviewed checkout, create an isolated virtual environment:
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .
+.\.venv\Scripts\sense.exe doctor
+.\.venv\Scripts\sense.exe demo
+.\.venv\Scripts\sense.exe benchmark
+```
+
+On macOS/Linux: `python3 -m venv .venv && .venv/bin/python -m pip install .`, then use `.venv/bin/sense`. The core has no runtime package dependencies, no API key requirement, and no automatic network requests. Pip may need build tools unless they are already cached. Package installation is from source; no public PyPI release is claimed.
+
+With the environment activated:
+
+```sh
+sense skills
+sense context "permission" --file sense_core/runtime.py --max-chars 800
+sense install-skills --target codex --root .
+sense install-skills --target claude --root .
+```
+
+The skill installation commands are previews by default. Add `--apply` to copy the skills into the chosen project, never into global agent settings. Existing skill directories are not overwritten. Review them before starting a new agent session. See [agent integration](docs/QUICKSTART.md) and [security limitations](SECURITY.md).
+
+## What works today
+
+| Capability | Status |
+| --- | --- |
+| Bounded lexical context selection and explicit local file reads | Tested Python CLI |
+| Permission-aware dispatch and local experience journal | Tested native Python primitives |
+| Six documented portable agent skills | Packaged and copy-tested; live agent execution not tested |
+| Ollama, OmniRoute, FreeLLMAPI, Graphify and Sculta adapters | Opt-in; mocked tests, external services not tested live |
+| Interface layout, authored GUI generation and migration | Tested generators; Studio playtest outstanding |
+
+[Benchmarks](docs/BENCHMARKS.md) report reproducible character-budget measurements, not token savings or model quality. [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md) · [Roadmap](docs/ROADMAP.md).
+
+## Principles
+
+- **Universal core:** capability discovery, explicit contracts, scoped context, verification, and evidence-based learning.
+- **Optional modules:** any domain-specific functionality lives in an independent module; no module defines SENSE's identity.
+- **Evidence before conclusions:** capture successes, failures, conditions, verification status, and counterexamples. Never promote a single anecdote into a universal rule.
+- **No hidden autonomy:** instructions alone do not persist experiences or learn across sessions. An agent must explicitly read/write a durable registry to enable that behavior.
+- **Composable and reversible:** modules can be added, disabled, replaced, or retired without changing the universal core.
+- **Efficient by measurement:** token, time, and code savings are hypotheses until benchmarked.
+
+## Multi-agent architecture
+
+The [hybrid architecture contract](docs/ARCHITECTURE.md) defines central orchestration, bounded local autonomy, permission-safe delegation and evidence-based completion. [Agent roles](agents/README.md) describe initial specialists. These documents define the target architecture. The native Python dispatcher and bounded worker pool implement a small local subset, not a complete autonomous orchestrator.
+
+## Executable native foundation
+
+A dependency-free Python core lives in `sense_core/`: permission-aware task dispatch and bounded lexical context selection. Run `python -m unittest discover -s tests -v` from the repository root (Python 3.10+). See [scope, installation and limitations](docs/NATIVE-FOUNDATION.md). It does not install or invoke external agents automatically. Project-local skill installation is supported; agent runtime behavior still needs live validation.
+
+## Available skills
+
+- [Context Intelligence](skills/context-intelligence/SKILL.md): scoped context and concise task planning.
+- [Implementation Assurance](skills/implementation-assurance/SKILL.md): evidence-based verification and regression prevention.
+- [Interface Engineering](skills/interface-engineering/SKILL.md): professional UI/UX for Roblox, web, desktop and mobile, with **four executable P0 tools** for visual metrics, responsive layout planning, artifact generation and pixel regression. See [interface tooling guide](docs/INTERFACE-ENGINEERING.md).
+
+Skills use the [Agent Skills specification](https://agentskills.io/specification) and can be installed into compatible agents. They are reusable instructions, not a continuously running service.
+
+## Interface Engineering quick start
+
+```bash
+python -m sense_interface doctor
+python -m sense_interface layout examples/interface/studs-simulator.json --viewport 1280x720
+python -m sense_interface build examples/interface/studs-simulator.json --out dist/studs-ui
+# Optional Pillow (screenshot analysis/comparison):
+python -m pip install "Pillow>=10,<13"
+python -m sense_interface analyze screenshot.png
+python -m sense_interface compare reference.png actual.png --diff dist/diff.png
+```
+
+The build emits browser HTML, an authored Roblox `ScreenGui` model (`.rbxmx`), layout coordinates and a manifest. Import the model into Studio and validate runtime behavior separately. Only local panel visibility actions are wired; game services are **not** implemented by the generator. 
+
+## UI Migration (Roblox)
+
+A conservative native migration tool converts simple `Instance.new()` GUI builders to an authored `ScreenGui` (`.rbxmx`) plus a Luau controller preserving existing event and runtime logic. Complex or dynamic construction is rejected for manual review, not silently rewritten. The original source remains untouched.
+
+```powershell
+python -m sense_interface migrate examples/interface/migration/legacy-hud.client.luau --out dist/migrated-hud --dry-run
+python -m sense_interface migrate examples/interface/migration/legacy-hud.client.luau --out dist/migrated-hud
+```
+
+See [UI Migration workflow](docs/UI-MIGRATION.md). Roblox Studio import and playtesting remain mandatory for actual behavior validation.
+
+## Experience model
+
+[Experience Registry specification](docs/EXPERIENCE.md) describes evidence and scope. The native `ExperienceStore` implements explicit append/list operations over JSONL, not autonomous learning, verified evidence, or semantic retrieval.
+
+## Validation
+
+Run `python scripts/validate_skills.py` for structural skill checks. This does not validate any runtime behavior. Roblox Studio and automated Luau tests have not been verified for this public edition.
+
+## Optional ecosystem integrations
+
+[External tooling guide](docs/EXTERNAL-TOOLING.md): Sculta strict GLB export, Graphify local graph queries, discovery of Agent Skills, Ollama and explicitly authorized OmniRoute/FreeLLMAPI chat adapters, and original Ponytail/ECC-inspired engineering skills. Run `python -m sense_core.ecosystem doctor` from the repository root. External binaries/services must be installed separately; no keys, downloads, global configuration or cloud calls occur by default.

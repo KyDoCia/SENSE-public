@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sense-engineering-toolkit"
+version = "0.1.0"
+description = "Local-first agent skills, bounded context and engineering verification utilities"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.optional-dependencies]
+visual = ["Pillow>=10,<13"]
+
+[project.scripts]
+sense = "sense_core.cli:main"
+sense-interface = "sense_interface.cli:main"
+sense-ecosystem = "sense_core.ecosystem:main"
+
+[tool.setuptools]
+packages = ["sense_core", "sense_interface"]
+
+[tool.setuptools.data-files]
+"share/sense/skills/context-intelligence" = ["skills/context-intelligence/SKILL.md"]
+"share/sense/skills/context-intelligence/references" = ["skills/context-intelligence/references/CAPSULE.md"]
+"share/sense/skills/engineering-review" = ["skills/engineering-review/SKILL.md"]
+"share/sense/skills/external-tooling" = ["skills/external-tooling/SKILL.md"]
+"share/sense/skills/implementation-assurance" = ["skills/implementation-assurance/SKILL.md"]
+"share/sense/skills/implementation-assurance/references" = ["skills/implementation-assurance/references/VERIFICATION.md"]
+"share/sense/skills/interface-engineering" = ["skills/interface-engineering/SKILL.md"]
+"share/sense/skills/interface-engineering/references" = ["skills/interface-engineering/references/CROSS-PLATFORM.md", "skills/interface-engineering/references/QUALITY.md", "skills/interface-engineering/references/ROBLOX.md"]
+"share/sense/skills/scope-optimizer" = ["skills/scope-optimizer/SKILL.md"]
