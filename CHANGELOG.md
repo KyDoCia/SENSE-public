@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Project Audit
+- Add bounded offline project inventory, lexical task-path suggestions, redacted credential-pattern findings and explicit verification command status.
+- Add strict gating and coverage limitations. No automatic execution, cloud calls, or model claims.
+
 ## 0.1.0 — Initial public edition
 
 - Local-first Python CLI and six portable agent skills.

@@ -8,6 +8,9 @@ Use GitHub private vulnerability reporting if enabled. Otherwise request a priva
 
 ## Trust model
 
+The audit command excludes common sensitive paths, skips symlinks and unsupported files, and reports redacted recognizable credential matches only. A clean report is not proof of security. Project filenames, relative paths, and line positions may still be confidential. Explicit `--verify` commands can execute arbitrary trusted local code, have access to the process environment and are not sandboxed; they may produce effects or contact external services. Output is suppressed rather than stored, but an invoked command may write its own logs. Review reports before sharing.
+
+
 - Local diagnostic, context and benchmark commands do not invoke external models. Skill installation previews by default, requires explicit application, and refuses existing skill directories.
 - File selection blocks traversal, symlinks and several common credential paths, but cannot identify every secret, hard link or concurrent filesystem change. Review content yourself.
 - Python handler permissions and Workspace checks are cooperative, not an OS sandbox. Trusted handlers and subprocess executables may access their environment, files and network.

@@ -9,6 +9,7 @@ import sys
 
 from . import Agent, ContextGateway, Dispatcher, Task
 from .ecosystem import doctor, discover_skills, skills_root
+from .audit import audit_project, verify_command
 
 TARGETS = {"claude": ".claude", "codex": ".agents"}
 MAX_FILE_BYTES = 131_072
@@ -124,6 +125,14 @@ def main(argv=None):
     sub.add_parser("skills", help="list bundled skills")
     sub.add_parser("demo", help="run deterministic permission-aware dispatch")
     sub.add_parser("benchmark", help="run reproducible context-retrieval fixture")
+    audit = sub.add_parser("audit", help="survey project, flag possible secrets and locate task context")
+    audit.add_argument("--root", default=".")
+    audit.add_argument("--query", default="")
+    audit.add_argument("--max-files", type=int, default=500)
+    audit.add_argument("--max-bytes", type=int, default=8_000_000)
+    audit.add_argument("--strict", action="store_true", help="nonzero exit for findings or incomplete scan")
+    audit.add_argument("--timeout", type=int, default=60)
+    audit.add_argument("--verify", nargs=argparse.REMAINDER, help="explicit trusted command (must be last)")
     context = sub.add_parser("context", help="select snippets from reviewed local files")
     context.add_argument("query")
     context.add_argument("--root", default=".")
@@ -143,6 +152,17 @@ def main(argv=None):
             result = demo()
         elif args.command == "benchmark":
             result = benchmark()
+        elif args.command == "audit":
+            result = audit_project(args.root, args.query, max_files=args.max_files, max_bytes=args.max_bytes)
+            if args.verify is not None:
+                result["verification"] = verify_command(args.root, args.verify, args.timeout)
+            print(json.dumps(result, ensure_ascii=True, indent=2))
+            if result["verification"]["status"] not in {"not_requested", "passed"}:
+                return 3
+            if args.strict and (result["potential_credential_count"] or result["limits_reached"]
+                                or any(result["skipped"].get(key) for key in ("size_limit", "binary", "encoding", "unreadable"))):
+                return 2
+            return 0
         elif args.command == "install-skills":
             result = install_skills(args.root, args.target, args.apply)
         else:
