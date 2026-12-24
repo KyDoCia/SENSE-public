@@ -8,7 +8,14 @@ Priorities are proposed, not delivery promises.
 - Reproducible retrieval checks and contribution/security guidance.
 - Release gate: review rights and attribution, secrets, and source-only distribution.
 
-## 0.2 — Repeated real-world usage
+## 0.2 — Unified developer workflow
+
+- Project audit: bounded inventory, redacted credential pattern checks, task-path relevance, optional verification (implemented in candidate).
+- Next: Git-aware change review, local incremental index, reproducible verification reports with commit and baseline evidence.
+- Then: an opt-in MCP server exposing only reviewed project paths and read-only tools, with explicit write/execute permission boundaries.
+- Improve real-world evaluation, including failures, and measure speed and retrieval quality before claims.
+
+## Repeated real-world usage
 
 - Run documented Codex and Claude Code smoke tests on an authorized public sample.
 - Evaluate context quality on larger mixed queries, including misses and adversarial inputs.

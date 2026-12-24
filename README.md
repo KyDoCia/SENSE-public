@@ -29,10 +29,29 @@ sense install-skills --target claude --root .
 
 The skill installation commands are previews by default. Add `--apply` to copy the skills into the chosen project, never into global agent settings. Existing skill directories are not overwritten. Review them before starting a new agent session. See [agent integration](docs/QUICKSTART.md) and [security limitations](SECURITY.md).
 
+## One-command project audit
+
+Open a trusted project and get a bounded local engineering report:
+
+```sh
+sense audit --root . --query "purchase validation"
+```
+
+SENSE maps recognized ecosystems and test candidates, locates relevant files and line numbers, and flags recognizable credential formats without printing matched values. No LLM or external service is required by the scanner. The report distinguishes incomplete coverage, potential findings, and checks not run.
+
+To combine the scan with an explicitly trusted verification command:
+
+```sh
+sense audit --root . --query "permission dispatch" --strict --verify python -m unittest discover -s tests -q
+```
+
+Verification executes the specified program (which may modify files or use network access); only use trusted projects and commands. No automatic test or package execution occurs. See [Project audit](docs/PROJECT-AUDIT.md) for output and limits.
+
 ## What works today
 
 | Capability | Status |
 | --- | --- |
+| Project inventory, redacted credential pattern checks, relevance ranking and opt-in verification | Tested Python CLI |
 | Bounded lexical context selection and explicit local file reads | Tested Python CLI |
 | Permission-aware dispatch and local experience journal | Tested native Python primitives |
 | Six documented portable agent skills | Packaged and copy-tested; live agent execution not tested |
