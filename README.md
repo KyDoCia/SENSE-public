@@ -29,6 +29,22 @@ sense install-skills --target claude --root .
 
 The skill installation commands are previews by default. Add `--apply` to copy the skills into the chosen project, never into global agent settings. Existing skill directories are not overwritten. Review them before starting a new agent session. See [agent integration](docs/QUICKSTART.md) and [security limitations](SECURITY.md).
 
+## MCP and resumable workflows
+
+Run a read-only MCP server with a trusted project directory:
+
+    sense mcp --root . --manifest sense.preflight.json
+
+Run a native delivery workflow with SQLite checkpoints and historical evidence:
+
+    sense workflow start "Verify website" --root . --manifest sense.preflight.json
+    sense workflow resume WORKFLOW_ID --root .
+    sense workflow memory "website" --root .
+
+An optional model proposal and review, or actual Sculta/Blender production,
+can be explicitly selected. No model text is automatically executed.
+See [MCP setup](docs/MCP.md) and [workflow guide](docs/AUTONOMOUS-WORKFLOW.md).
+
 ## Specialist agent team + creative pipeline
 
 Four bundled specialist profiles (engineering, interface, creative and review), with

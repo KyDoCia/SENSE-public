@@ -20,12 +20,13 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install build and visual test requirements
-        run: python -m pip install build "Pillow>=10,<13"
+        run: python -m pip install build "Pillow>=10,<13" "mcp==1.29.0"
       - name: Run tests and validate skill metadata
         run: |
           python -m unittest discover -s tests -v
           python scripts/validate_skills.py
           python scripts/test_creative_preflight.py
+          python scripts/test_mcp_client.py
           python -m sense_core.cli audit --root . --query "permission dispatch" --strict
           python -c "from scripts.benchmark_repository import run; r=run(); assert r['hits'] == r['total_cases']"
       - name: Build wheel and smoke-test installed package

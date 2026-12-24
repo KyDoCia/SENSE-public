@@ -17,11 +17,13 @@
 - Local doctor, no-op setup and unittest command.
 - Unit tests and GitHub Actions workflow.
 
+- Local native stdio MCP with explicit manifest and optional memory tools; real Python SDK interoperability tested. Actual editor-client integrations remain untested.
+
 ## Not complete / do not claim production-ready
-- No independent evidence validator; agent claims remain unverified.
+- No general independent evidence validator for arbitrary agent claims; native preflight and explicit command evidence cover only their documented scope.
 - No live Codex or Claude integration test; project-local skill copying is implemented.
 - No hard sandbox, tool interception, security isolation or secret redaction.
-- No persistent task DAG, retry policies, timeouts on arbitrary agent handlers, running-task cancellation, checkpoint/resume or multi-process coordination.
+- Fixed recipe checkpoint/resume with SQLite worker claims and historical tool evidence is implemented. Arbitrary task DAG, autonomous coding, automatic crash takeover, running-task cancellation and generic rollback are not implemented.
 - No REA executable adapter, reverse-engineering engine or diagram renderer.
 - Character-budget benchmarks are implemented; no real model token accounting, advanced indexing or model-based retrieval.
 - Installable Python wheel and console entry points; no native Windows installer or published registry release.
