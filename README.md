@@ -29,6 +29,15 @@ sense install-skills --target claude --root .
 
 The skill installation commands are previews by default. Add `--apply` to copy the skills into the chosen project, never into global agent settings. Existing skill directories are not overwritten. Review them before starting a new agent session. See [agent integration](docs/QUICKSTART.md) and [security limitations](SECURITY.md).
 
+## Creative delivery preflight
+
+One machine-readable release gate for static websites, glTF/GLB models and trusted Blender scenes. Validate file dependencies, asset budgets, mesh structure and stored animation evidence locally, without an AI subscription. A failed or skipped check produces a nonzero exit status.
+
+    python examples/creative-preflight/build_demo.py --out creative-demo
+    sense preflight --root creative-demo --strict-warnings
+
+The optional Blender integration exercises a real source scene, exported animation and website together. Run the integration script with Blender on PATH. See [Creative preflight](docs/CREATIVE-PREFLIGHT.md) for manifest fields, trust boundaries and precise coverage.
+
 ## One-command project audit
 
 Open a trusted project and get a bounded local engineering report:

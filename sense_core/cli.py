@@ -10,6 +10,7 @@ import sys
 from . import Agent, ContextGateway, Dispatcher, Task
 from .ecosystem import doctor, discover_skills, skills_root
 from .audit import audit_project, verify_command
+from .preflight import preflight
 
 TARGETS = {"claude": ".claude", "codex": ".agents"}
 MAX_FILE_BYTES = 131_072
@@ -133,6 +134,12 @@ def main(argv=None):
     audit.add_argument("--strict", action="store_true", help="nonzero exit for findings or incomplete scan")
     audit.add_argument("--timeout", type=int, default=60)
     audit.add_argument("--verify", nargs=argparse.REMAINDER, help="explicit trusted command (must be last)")
+    delivery = sub.add_parser("preflight", help="validate website, glTF/GLB and trusted Blender deliverables")
+    delivery.add_argument("--root", default=".")
+    delivery.add_argument("--manifest", default="sense.preflight.json")
+    delivery.add_argument("--allow-blender", action="store_true", help="explicitly load trusted .blend files")
+    delivery.add_argument("--timeout", type=int, default=120)
+    delivery.add_argument("--strict-warnings", action="store_true")
     context = sub.add_parser("context", help="select snippets from reviewed local files")
     context.add_argument("query")
     context.add_argument("--root", default=".")
@@ -152,6 +159,10 @@ def main(argv=None):
             result = demo()
         elif args.command == "benchmark":
             result = benchmark()
+        elif args.command == "preflight":
+            result = preflight(args.root, args.manifest, allow_blender=args.allow_blender, timeout=args.timeout)
+            print(json.dumps(result, ensure_ascii=True, indent=2))
+            return 0 if result["passed"] and not (args.strict_warnings and result["total_warnings"]) else 2
         elif args.command == "audit":
             result = audit_project(args.root, args.query, max_files=args.max_files, max_bytes=args.max_bytes)
             if args.verify is not None:
