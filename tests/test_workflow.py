@@ -88,6 +88,19 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(r["status"],"passed")
         self.assertFalse(r["results"]["review"]["verified"])
 
+    def test_browser_workflow_requires_permission_and_records_failure(self):
+        (self.root / "browser.json").write_text("{}")
+        run = create(self.root, "browser check", browser_manifest="browser.json")
+        with self.assertRaises(PermissionError):
+            resume(self.root, run)
+        with patch("sense_core.browser.check", return_value={"status": "unavailable"}):
+            result = resume(self.root, run, allow_browser=True)
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["results"]["verify"]["verification"]["status"], "unavailable")
+        with patch("sense_core.browser.check", return_value={"status": "passed"}):
+            result = resume(self.root, run, allow_browser=True)
+        self.assertEqual(result["status"], "passed")
+
     def test_gateway_requires_opt_in(self):
         run=self.create(target="omniroute:free")
         with patch("sense_core.workflow.chat") as call:

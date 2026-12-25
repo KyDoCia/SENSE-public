@@ -29,6 +29,10 @@ sense install-skills --target claude --root .
 
 The skill installation commands are previews by default. Add `--apply` to copy the skills into the chosen project, never into global agent settings. Existing skill directories are not overwritten. Review them before starting a new agent session. See [agent integration](docs/QUICKSTART.md) and [security limitations](SECURITY.md).
 
+## Verified changes and website interaction
+
+Preview and apply explicit, hash-guarded text edits with durable rollback, then verify real static frontend interactions at desktop/mobile sizes. Both tools are local-first, with explicit authorization and fail-closed checks. No model is required. See [verified changes and browser guide](docs/VERIFIED-CHANGES.md) for install commands, example manifests, recovery and limits.
+
 ## MCP and resumable workflows
 
 Run a read-only MCP server with a trusted project directory:

@@ -96,10 +96,10 @@ def status(root, run_id, *, detailed=True):
 
 
 def create(root, task, *, manifest=None, source=None, output=None, spin=False, role="auto",
-           target=None, review_target=None, max_tokens=512, max_triangles=100000, command=None):
+           target=None, review_target=None, max_tokens=512, max_triangles=100000, command=None, browser_manifest=None):
     selected = select_role(task, role)
-    if sum(bool(x) for x in (manifest,source,command)) != 1 or (source and not output) or (not source and (output or spin)):
-        raise ValueError("choose manifest, source and output, or explicit verification command")
+    if sum(bool(x) for x in (manifest,source,command,browser_manifest)) != 1 or (source and not output) or (not source and (output or spin)):
+        raise ValueError("choose preflight, browser, creative, or explicit verification command")
     if command and (not isinstance(command,(list,tuple)) or len(command)>100 or any(not isinstance(x,str) or not x or "\x00" in x for x in command) or sum(map(len,command))>8000):
         raise ValueError("invalid verification argv")
     if review_target and not target:
@@ -112,7 +112,7 @@ def create(root, task, *, manifest=None, source=None, output=None, spin=False, r
     if type(max_triangles) is not int or not 1 <= max_triangles <= 100_000_000:
         raise ValueError("invalid triangle budget")
     config = dict(manifest=manifest, source=source, output=output, spin=spin, role=selected,
-                  target=target, review_target=review_target, max_tokens=max_tokens, max_triangles=max_triangles, command=list(command) if command else None)
+                  target=target, review_target=review_target, max_tokens=max_tokens, max_triangles=max_triangles, command=list(command) if command else None, browser_manifest=browser_manifest)
     stages = ["plan"] + (["proposal", "review"] if target else []) + (["build"] if source else []) + ["verify"]
     run_id = uuid.uuid4().hex
     with database(root) as conn, conn:
@@ -166,7 +166,7 @@ def evidence(root, evidence_id):
 
 def _stage(root, row, stage, config, results, *, allow_blender, allow_model, allow_gateway, share_memory):
     if stage == "plan":
-        return {"role":config["role"], "recipe":"creative" if config["source"] else ("command" if config.get("command") else "preflight"),
+        return {"role":config["role"], "recipe":"creative" if config["source"] else ("command" if config.get("command") else ("browser" if config.get("browser_manifest") else "preflight")),
                 "model_response_authority":False, "memory":recall(root,row["task"][:2000],5) if row["task"][:2000].strip() else {"matches":[]}}
     if stage in ("proposal","review"):
         target = ModelTarget.parse((config["review_target"] or config["target"]) if stage=="review" else config["target"])
@@ -179,6 +179,15 @@ def _stage(root, row, stage, config, results, *, allow_blender, allow_model, all
     if stage == "build":
         return build(root, config["source"], config["output"], spin=config["spin"], max_triangles=config["max_triangles"])
     if stage == "verify":
+        if config.get("browser_manifest"):
+            from .browser import check
+            from .changes import path_for
+            from .preflight import read_bounded
+            manifest = json.loads(read_bounded(path_for(root, config["browser_manifest"]), 128 * 1024))
+            result = check(root, manifest)
+            passed = result["status"] == "passed"
+            return {"passed": passed, "total_warnings": 0, "summary": {"passed": int(passed), "failed": int(not passed), "skipped": 0},
+                    "kind": "browser_runtime", "verification": result}
         if config.get("command"):
             result=verify_command(root,config["command"])
             passed=result["status"]=="passed"
@@ -202,7 +211,7 @@ def _stage(root, row, stage, config, results, *, allow_blender, allow_model, all
     raise ValueError("unknown workflow stage")
 
 
-def resume(root, run_id, *, allow_blender=False, allow_model=False, allow_gateway=False, recover=False, share_memory=False, allow_command=False):
+def resume(root, run_id, *, allow_blender=False, allow_model=False, allow_gateway=False, recover=False, share_memory=False, allow_command=False, allow_browser=False):
     root = project_root(root)
     owner = uuid.uuid4().hex
     with database(root) as conn:
@@ -225,6 +234,8 @@ def resume(root, run_id, *, allow_blender=False, allow_model=False, allow_gatewa
             targets = [ModelTarget.parse(t) for t in (config["target"],config["review_target"]) if t]
             if not allow_gateway and any(t.provider!="ollama" for t in targets):
                 raise PermissionError("explicit --allow-gateway required")
+        if config.get("browser_manifest") and "verify" in remaining and not allow_browser:
+            raise PermissionError("explicit --allow-browser required for browser verification")
         if config.get("command") and "verify" in remaining and not allow_command:
             raise PermissionError("explicit --allow-command required for trusted verification")
         if config["source"] and not allow_blender:
@@ -265,6 +276,7 @@ def main(argv=None):
     recipe = start.add_mutually_exclusive_group(required=True)
     recipe.add_argument("--manifest")
     recipe.add_argument("--source")
+    recipe.add_argument("--browser-manifest")
     recipe.add_argument("--verify-command",nargs=argparse.REMAINDER,help="explicit trusted argv; must be last")
     start.add_argument("--output")
     start.add_argument("--spin",action="store_true")
@@ -288,6 +300,7 @@ def main(argv=None):
     for p in (start,cont):
         p.add_argument("--allow-blender",action="store_true")
         p.add_argument("--allow-model",action="store_true")
+        p.add_argument("--allow-browser",action="store_true",help="authorize trusted website execution")
         p.add_argument("--allow-command",action="store_true",help="authorize explicit verification command, not a sandbox")
         p.add_argument("--allow-gateway",action="store_true")
         p.add_argument("--share-memory",action="store_true",help="explicitly forward historical evidence summaries to configured model")
@@ -302,6 +315,8 @@ def main(argv=None):
         else:
             if args.command=="start":
                 # Check authorization before creating a run that may invoke tools.
+                if args.browser_manifest and not args.allow_browser:
+                    raise PermissionError("browser workflow requires --allow-browser")
                 if args.verify_command and not args.allow_command:
                     raise PermissionError("verification command requires --allow-command")
                 if args.source and not args.allow_blender:
@@ -311,11 +326,11 @@ def main(argv=None):
                 if not args.allow_gateway and any(ModelTarget.parse(t).provider!="ollama" for t in (args.target,args.review_target) if t):
                     raise PermissionError("gateway requires --allow-gateway")
                 run_id=create(args.root,args.task,manifest=args.manifest,source=args.source,output=args.output,spin=args.spin,
-                              role=args.role,target=args.target,review_target=args.review_target,max_tokens=args.max_tokens,max_triangles=args.max_triangles,command=args.verify_command)
+                              role=args.role,target=args.target,review_target=args.review_target,max_tokens=args.max_tokens,max_triangles=args.max_triangles,command=args.verify_command,browser_manifest=args.browser_manifest)
             else:
                 run_id=args.id
             result=resume(args.root,run_id,allow_blender=args.allow_blender,allow_model=args.allow_model,
-                          allow_gateway=args.allow_gateway,recover=getattr(args,"recover",False),share_memory=args.share_memory,allow_command=args.allow_command)
+                          allow_gateway=args.allow_gateway,recover=getattr(args,"recover",False),share_memory=args.share_memory,allow_command=args.allow_command,allow_browser=args.allow_browser)
         print(json.dumps(result,ensure_ascii=True,indent=2))
         return 0 if result.get("status") not in ("failed","running") else 2
     except (ValueError,OSError,sqlite3.Error,IntegrationError) as exc:

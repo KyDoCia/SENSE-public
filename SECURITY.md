@@ -25,3 +25,7 @@ The audit command excludes common sensitive paths, skips symlinks and unsupporte
 - Agent outputs and evidence strings are unverified until independently checked.
 
 The initial release checklist includes dependency and license review, secret scanning of the proposed snapshot and a separate review of history. No guarantee of complete security or production readiness is made.
+
+## Change and browser boundaries
+
+`change apply` and `change rollback` explicitly mutate reviewed local text files; the SQLite journal contains plaintext source backups in `.sense/`. Never commit it or share it with an external provider. Hash guards and per-file replacement are not multi-file atomicity or protection against concurrent external editors. `browser --allow-browser` runs trusted JavaScript from the specified static output directory; request interception is not OS sandboxing. Keep private files outside that root. See [the detailed guide](docs/VERIFIED-CHANGES.md).
