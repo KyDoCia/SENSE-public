@@ -45,3 +45,19 @@ jobs:
         run: |
           python -m sense_interface build examples/interface/studs-simulator.json --out dist/studs-ui
           python -c "import xml.etree.ElementTree as E; assert E.parse('dist/studs-ui/SENSE_UI.rbxmx').getroot().tag == 'roblox'"
+  browser-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright and Chromium
+        run: |
+          python -m pip install 'playwright==1.62.0'
+          python -m playwright install --with-deps chromium
+      - name: Verify real browser interactions and negative cases
+        run: python scripts/test_browser_runtime.py

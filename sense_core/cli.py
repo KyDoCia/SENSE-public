@@ -121,6 +121,12 @@ def benchmark():
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "change":
+        from .changes import main as change_main
+        return change_main(argv[1:])
+    if argv and argv[0] == "browser":
+        from .browser import main as browser_main
+        return browser_main(argv[1:])
     if argv and argv[0] == "agent":
         from .team import main as agent_main
         return agent_main(argv[1:])
@@ -135,6 +141,8 @@ def main(argv=None):
         return mcp_main(argv[1:])
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("change", help="preview, apply and recover hash-guarded changes")
+    sub.add_parser("browser", help="run a trusted static site in Chromium")
     sub.add_parser("workflow", help="run, resume and recall local delivery workflows")
     sub.add_parser("mcp", help="serve local read-only MCP tools over stdio")
     sub.add_parser("agent", help="list, route and run specialist prompts")

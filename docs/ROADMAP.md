@@ -11,8 +11,8 @@ Priorities are proposed, not delivery promises.
 ## 0.2 — Unified developer workflow
 
 - Project audit: bounded inventory, redacted credential pattern checks, task-path relevance, optional verification (implemented in candidate).
-- Creative delivery: native static web and glTF/GLB gates, opt-in Blender inspection (implemented in candidate). Future adapters: browser runtime checks and animation playback, with separately verified coverage.
-- Next: Git-aware change review, local incremental index, reproducible verification reports with commit and baseline evidence.
+- Creative delivery: native static web and glTF/GLB gates, opt-in Blender inspection (implemented in candidate). Static Chromium interaction gates now implemented with live CI fixtures; future adapters: animation playback and full backend workflows.
+- Hash-guarded text changes and crash recovery implemented. Next: Git-aware change review, local incremental index, reproducible verification reports with commit and baseline evidence.
 - Implemented: opt-in read-only stdio MCP, local SQLite checkpointed creative and verification workflows, historical evidence recall. Next: typed capability execution, sandboxed developer actions, richer memory curation and client integration tests.
 - Improve real-world evaluation, including failures, and measure speed and retrieval quality before claims.
 

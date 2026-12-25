@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased — MCP, Resumable Workflows, Agent Team & Creative Delivery
+## Unreleased — Verified Changes, Browser, MCP & Creative Delivery
+- Add hash-guarded, recoverable text changes with durable SQLite rollback and crash injection tests.
+- Add optional Chromium interaction gate and checkpointed browser verification, with mandatory live Chromium CI fixtures.
 - Add native read-only stdio MCP server, verified using the official Python SDK client.
 - Add SQLite workflow checkpoints, explicit recovery, bounded proposal/review stages, native verification, explicit trusted command and creative recipes.
 - Record actual pass/fail preflight reports with hashes, searchable historical memory and opt-in model sharing.
